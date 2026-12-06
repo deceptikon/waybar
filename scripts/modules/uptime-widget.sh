@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # uptime-widget.sh — power button uptime display
+# usage: uptime-widget.sh [full|icon]   (icon = power glyph only, for narrow bars)
 set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/../lib/common.sh"
+
+if [[ "${1:-full}" == "icon" ]]; then
+  printf ' ⏻ '
+  exit 0
+fi
 
 uptime -p 2>>"$ERRLOG" \
     | sed 's/up //' \

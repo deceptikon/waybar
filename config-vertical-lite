@@ -19,6 +19,31 @@
     "include": [
       "config-vertical-base.jsonc",
       "modules-compact.json"
-    ]
+    ],
+
+    // Overrides of modules inherited from config-vertical-base.jsonc.
+    // The base is tuned for the 138px full bar; these keep the lite bar at 69px
+    // (waybar otherwise grows the bar to satisfy the modules' minimum width).
+    "idle_inhibitor": {
+      "format": "{icon}",
+      "format-icons": {
+        "activated": "",
+        "deactivated": "󰾪"
+      }
+    },
+    "custom/powerbtn": {
+      "exec": "~/.config/waybar/scripts/modules/uptime-widget.sh icon",
+      "interval": 60,
+      "format": "{}",
+      "tooltip": false,
+      "menu": "on-click",
+      "menu-file": "~/.config/waybar/feeds/powermenu.xml",
+      "menu-actions": {
+        "shutdown": "loginctl shutdown",
+        "reboot": "loginctl reboot",
+        "suspend": "loginctl suspend",
+        "hibernate": "loginctl hibernate"
+      }
+    }
   }
 ]

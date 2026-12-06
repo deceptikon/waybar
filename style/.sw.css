@@ -1,0 +1,229 @@
+@import "base.css";
+
+window.bar-vert-lite {
+  background: rgba(10, 10, 16, 0.85);
+  border-left: 1px solid rgba(203, 166, 247, 0.25);
+  padding: 6px 1px;
+}
+
+tooltip {
+  background: rgba(20, 20, 28, 0.95);
+  border: 1px solid rgba(203, 166, 247, 0.3);
+  border-radius: 8px;
+}
+tooltip label {
+  color: #cdd6f4;
+  font-size: 11px;
+}
+
+/* ════════════════════════════════════════════
+   LITE bar = 69 logical px (eDP-1, scale 2).
+
+   Measured width budget (waybar 0.16 / GTK3):
+     bar minimum = 48 + min-width   (chrome ≈ 17, glyph row ≈ 31)
+   so any min-width above 21 makes waybar silently grow the bar
+   ("minimum width required by the modules") and the column shifts
+   partly off-screen. Keep every min-width <= 16.
+   ════════════════════════════════════════════ */
+
+/* Zone containers */
+.bar-vert-lite .modules-left,
+.bar-vert-lite .modules-center,
+.bar-vert-lite .modules-right {
+  background: rgba(30, 30, 46, 0.85);
+  margin: 0 1px;
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(203, 166, 247, 0.08);
+}
+
+/* ── All buttons: one tile, even margin on both sides ──
+   The 4-glyph compact tiles are already ~31px wide, so they take
+   min-width 0; single-icon controls get 16px to match them. */
+
+#custom-compact-gpu,
+#custom-compact-cpu,
+#custom-compact-ram,
+#custom-compact-ssd,
+#custom-profile,
+#power-profiles-daemon,
+#custom-ext-display,
+#idle_inhibitor,
+#custom-ollama,
+#custom-llama,
+#custom-checkupdates,
+#custom-dunst,
+#custom-recorder,
+#custom-fnlock,
+#custom-powerbtn,
+#workspaces button {
+  background: rgba(20, 20, 28, 0.92);
+  border: 1px solid rgba(203, 166, 247, 0.08);
+  border-radius: 4px;
+  margin: 2px 0;
+  padding: 4px 2px;
+  min-height: 16px;
+  min-width: 0px;
+  font-size: 15px;
+  color: #a6adc8;
+}
+
+/* single-icon controls: pad them up to the compact tiles' width */
+#custom-profile,
+#power-profiles-daemon,
+#custom-ext-display,
+#idle_inhibitor,
+#custom-dunst,
+#custom-ollama,
+#custom-llama,
+#custom-checkupdates,
+#custom-recorder,
+#custom-fnlock,
+#custom-powerbtn,
+#workspaces button {
+  min-width: 52px;
+}
+
+/* ── Compact accent: left stripe (inner edge), not top (outer edge) ── */
+
+#custom-compact-gpu { border-left: 3px solid #fab387; }
+#custom-compact-cpu { border-left: 3px solid #a6e3a1; }
+#custom-compact-ram { border-left: 3px solid #89b4fa; }
+#custom-compact-ssd { border-left: 3px solid #a6e3a1; }
+
+/* ── Active / hover states ── */
+/* Only background + text colour change per state, so the accent
+   stripe above survives (never use bare border-color here). */
+
+#custom-compact-gpu.good,
+#custom-compact-cpu.good,
+#custom-compact-ram.good,
+#custom-compact-ssd.good {
+  color: #a6adc8;
+  background: rgba(20, 20, 28, 0.92);
+}
+#custom-compact-gpu.medium,
+#custom-compact-cpu.medium,
+#custom-compact-ram.medium,
+#custom-compact-ssd.medium {
+  color: #f9e2af;
+  background: rgba(249, 226, 175, 0.10);
+}
+#custom-compact-gpu.warning,
+#custom-compact-cpu.warning,
+#custom-compact-ram.warning,
+#custom-compact-ssd.warning {
+  color: #fab387;
+  background: rgba(250, 179, 135, 0.14);
+}
+#custom-compact-gpu.critical,
+#custom-compact-cpu.critical,
+#custom-compact-ram.critical,
+#custom-compact-ssd.critical {
+  color: #f38ba8;
+  background: rgba(243, 139, 168, 0.16);
+}
+
+/* ASUS profile */
+#custom-profile.good {
+  border-color: rgba(166, 227, 161, 0.5);
+  background: rgba(166, 227, 161, 0.12);
+  color: #a6e3a1;
+}
+#custom-profile.medium {
+  border-color: rgba(249, 226, 175, 0.5);
+  background: rgba(249, 226, 175, 0.12);
+  color: #f9e2af;
+}
+#custom-profile.warning {
+  border-color: rgba(243, 139, 168, 0.5);
+  background: rgba(243, 139, 168, 0.12);
+  color: #f38ba8;
+}
+
+/* Power profiles */
+#power-profiles-daemon.power-saver {
+  border-color: rgba(166, 227, 161, 0.5);
+  background: rgba(166, 227, 161, 0.12);
+  color: #a6e3a1;
+}
+#power-profiles-daemon.balanced {
+  border-color: rgba(249, 226, 175, 0.5);
+  background: rgba(249, 226, 175, 0.12);
+  color: #f9e2af;
+}
+#power-profiles-daemon.performance {
+  border-color: rgba(243, 139, 168, 0.5);
+  background: rgba(243, 139, 168, 0.12);
+  color: #f38ba8;
+}
+
+/* External display */
+#custom-ext-display.on {
+  border-color: rgba(148, 226, 213, 0.5);
+  background: rgba(0, 128, 128, 0.12);
+  color: #94e2d5;
+}
+#custom-ext-display.off {
+  color: #585b70;
+}
+#custom-ext-display.disconnected {
+  color: #313244;
+  opacity: 0.4;
+}
+
+/* Idle inhibitor */
+#idle_inhibitor.activated {
+  border-color: rgba(148, 226, 213, 0.5);
+  background: rgba(0, 128, 128, 0.12);
+  color: #94e2d5;
+}
+
+/* LLM pair */
+#custom-ollama.on {
+  border-color: rgba(148, 226, 213, 0.5);
+  background: rgba(0, 128, 128, 0.12);
+  color: #94e2d5;
+}
+#custom-ollama.off {
+  color: #585b70;
+}
+
+#custom-llama.off {
+  color: #585b70;
+}
+#custom-llama.idle {
+  border-color: rgba(148, 226, 213, 0.5);
+  background: rgba(0, 128, 128, 0.12);
+  color: #94e2d5;
+}
+#custom-llama.active {
+  border-color: rgba(166, 227, 161, 0.5);
+  background: rgba(166, 227, 161, 0.12);
+  color: #a6e3a1;
+}
+
+/* Updates */
+#custom-checkupdates.good {
+  color: #585b70;
+}
+#custom-checkupdates.notify {
+  border-color: rgba(249, 226, 175, 0.5);
+  background: rgba(249, 226, 175, 0.12);
+  color: #f9e2af;
+}
+
+/* Dunst + fnlock */
+#custom-dunst.paused,
+#custom-fnlock.active {
+  border-color: rgba(203, 166, 247, 0.5);
+  background: rgba(203, 166, 247, 0.15);
+  color: #cba6f7;
+}
+
+/* Recorder */
+#custom-recorder.recording {
+  border-color: rgba(243, 139, 168, 0.5);
+  background: rgba(243, 139, 168, 0.15);
+  color: #f38ba8;
+}

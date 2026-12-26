@@ -23,7 +23,7 @@ tooltip label {
      bar minimum = 48 + min-width   (chrome ≈ 17, glyph row ≈ 31)
    so any min-width above 21 makes waybar silently grow the bar
    ("minimum width required by the modules") and the column shifts
-   partly off-screen. Keep every min-width <= 16.
+   partly off-screen. Keep every min-width <= 21.
    ════════════════════════════════════════════ */
 
 /* Zone containers */
@@ -38,8 +38,9 @@ tooltip label {
 }
 
 /* ── All buttons: one tile, even margin on both sides ──
-   The 4-glyph compact tiles are already ~31px wide, so they take
-   min-width 0; single-icon controls get 16px to match them. */
+   Glyph fallback fonts render icons at odd natural widths, so every
+   tile gets the same min-width (the compact tiles' ~19px inner row)
+   plus symmetric margins — the column lines up on both edges. */
 
 #custom-compact-gpu,
 #custom-compact-cpu,
@@ -60,28 +61,12 @@ tooltip label {
   background: rgba(20, 20, 28, 0.92);
   border: 1px solid rgba(203, 166, 247, 0.08);
   border-radius: 4px;
-  margin: 2px 0;
-  padding: 4px 2px;
+  margin: 2px 1px;
+  padding: 4px 0;
   min-height: 16px;
-  min-width: 0;
+  min-width: 19px;
   font-size: 15px;
   color: #a6adc8;
-}
-
-/* single-icon controls: pad them up to the compact tiles' width */
-#custom-profile,
-#power-profiles-daemon,
-#custom-ext-display,
-#idle_inhibitor,
-#custom-dunst,
-#custom-ollama,
-#custom-llama,
-#custom-checkupdates,
-#custom-recorder,
-#custom-fnlock,
-#custom-powerbtn,
-#workspaces button {
-  min-width: 16px;
 }
 
 /* ── Compact accent: left stripe (inner edge), not top (outer edge) ── */

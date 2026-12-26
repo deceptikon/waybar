@@ -1,24 +1,25 @@
 #!/usr/bin/env bash
-# ollama-status.sh — local ollama server status for waybar
+# ollama-status.sh — LM Studio server status for waybar
+# (was an ollama widget; repointed at LM Studio's local API on :1234)
 set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/../lib/common.sh"
 
-OLLAMA_HOST="localhost:11111"
-LOG_FILE="$LOG_DIR/ollama.log"
+LMSTUDIO_HOST="${LMSTUDIO_HOST:-localhost:1234}"
+LOG_FILE="$LOG_DIR/lmstudio.log"
 
-if ! curl -sS "http://${OLLAMA_HOST}/api/tags" >"$LOG_FILE" 2>&1; then
-    emit_json "󱚣 DOWN" "off" "Ollama is not running"
+if ! curl -sS -m 5 "http://${LMSTUDIO_HOST}/api/v0/models" >"$LOG_FILE" 2>&1; then
+    emit_json "󱚣 DOWN" "off" "LM Studio is not running"
     exit 0
 fi
 
-models=$(OLLAMA_HOST="$OLLAMA_HOST" ollama ps 2>>"$ERRLOG" \
-    | awk 'NR>1 {print $1}' \
+# Active model(s) = entries LM Studio reports as loaded.
+models=$(jq -r '.data[] | select(.state == "loaded") | .id' <"$LOG_FILE" 2>/dev/null \
     | paste -sd ' ' - \
     || true)
 
 if [[ -n "$models" ]]; then
     emit_json "󱚣 $models" "on" "Running: $models"
 else
-    emit_json "󱚣 UP" "on" "Ollama is running (no models loaded)"
+    emit_json "󱚣 LMStudio UP" "on" "LM Studio is running (no models loaded)"
 fi
